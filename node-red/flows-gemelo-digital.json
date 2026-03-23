@@ -1,0 +1,523 @@
+[
+  {
+    "id": "flow_gemelo_tab",
+    "type": "tab",
+    "label": "Gemelo Digital",
+    "disabled": false,
+    "info": "Flow base para monitoreo y control del brazo por MQTT"
+  },
+  {
+    "id": "broker_hivemq",
+    "type": "mqtt-broker",
+    "name": "HiveMQ Cloud Cluster",
+    "broker": "broker.hivemq.com",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": ""
+  },
+  {
+    "id": "ui_tab_gemelo",
+    "type": "ui_tab",
+    "name": "Gemelo Digital",
+    "icon": "dashboard",
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "ui_group_estado",
+    "type": "ui_group",
+    "name": "Estado",
+    "tab": "ui_tab_gemelo",
+    "order": 1,
+    "disp": true,
+    "width": "6",
+    "collapse": false
+  },
+  {
+    "id": "ui_group_control",
+    "type": "ui_group",
+    "name": "Control",
+    "tab": "ui_tab_gemelo",
+    "order": 2,
+    "disp": true,
+    "width": "6",
+    "collapse": false
+  },
+  {
+    "id": "mqtt_status_in",
+    "type": "mqtt in",
+    "z": "flow_gemelo_tab",
+    "name": "Estado ESP32",
+    "topic": "gemelo/status",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "broker_hivemq",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 120,
+    "y": 60,
+    "wires": [
+      [
+        "ui_text_status",
+        "debug_status"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt_modo_in",
+    "type": "mqtt in",
+    "z": "flow_gemelo_tab",
+    "name": "Modo actual",
+    "topic": "gemelo/modo",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "broker_hivemq",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 110,
+    "y": 90,
+    "wires": [
+      [
+        "ui_text_modo",
+        "debug_modo"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt_base_in",
+    "type": "mqtt in",
+    "z": "flow_gemelo_tab",
+    "name": "Base actual",
+    "topic": "gemelo/brazo/base",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "broker_hivemq",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 110,
+    "y": 120,
+    "wires": [
+      [
+        "ui_gauge_base",
+        "debug_base"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt_hombro_in",
+    "type": "mqtt in",
+    "z": "flow_gemelo_tab",
+    "name": "Hombro actual",
+    "topic": "gemelo/brazo/hombro",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "broker_hivemq",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 120,
+    "y": 180,
+    "wires": [
+      [
+        "ui_gauge_hombro",
+        "debug_hombro"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt_codo_in",
+    "type": "mqtt in",
+    "z": "flow_gemelo_tab",
+    "name": "Codo actual",
+    "topic": "gemelo/brazo/codo",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "broker_hivemq",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 110,
+    "y": 240,
+    "wires": [
+      [
+        "ui_gauge_codo",
+        "debug_codo"
+      ]
+    ]
+  },
+  {
+    "id": "ui_text_status",
+    "type": "ui_text",
+    "z": "flow_gemelo_tab",
+    "group": "ui_group_estado",
+    "order": 1,
+    "width": 6,
+    "height": 1,
+    "name": "Estado",
+    "label": "ESP32",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "x": 380,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "ui_text_modo",
+    "type": "ui_text",
+    "z": "flow_gemelo_tab",
+    "group": "ui_group_estado",
+    "order": 2,
+    "width": 6,
+    "height": 1,
+    "name": "Modo",
+    "label": "Modo",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "x": 370,
+    "y": 90,
+    "wires": []
+  },
+  {
+    "id": "ui_gauge_base",
+    "type": "ui_gauge",
+    "z": "flow_gemelo_tab",
+    "name": "Base",
+    "group": "ui_group_estado",
+    "order": 3,
+    "width": 2,
+    "height": 2,
+    "gtype": "gage",
+    "title": "Base",
+    "label": "grados",
+    "format": "{{value}}",
+    "min": 0,
+    "max": 180,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "60",
+    "seg2": "120",
+    "x": 370,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "ui_gauge_hombro",
+    "type": "ui_gauge",
+    "z": "flow_gemelo_tab",
+    "name": "Hombro",
+    "group": "ui_group_estado",
+    "order": 4,
+    "width": 2,
+    "height": 2,
+    "gtype": "gage",
+    "title": "Hombro",
+    "label": "grados",
+    "format": "{{value}}",
+    "min": 0,
+    "max": 180,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "60",
+    "seg2": "120",
+    "x": 380,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "ui_gauge_codo",
+    "type": "ui_gauge",
+    "z": "flow_gemelo_tab",
+    "name": "Codo",
+    "group": "ui_group_estado",
+    "order": 5,
+    "width": 2,
+    "height": 2,
+    "gtype": "gage",
+    "title": "Codo",
+    "label": "grados",
+    "format": "{{value}}",
+    "min": 0,
+    "max": 180,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "60",
+    "seg2": "120",
+    "x": 370,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "inject_shadowing",
+    "type": "inject",
+    "z": "flow_gemelo_tab",
+    "name": "Modo shadowing",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "gemelo/control/modo",
+    "payload": "shadowing",
+    "payloadType": "str",
+    "x": 130,
+    "y": 300,
+    "wires": [
+      [
+        "mqtt_out_control",
+        "debug_control"
+      ]
+    ]
+  },
+  {
+    "id": "inject_remoto",
+    "type": "inject",
+    "z": "flow_gemelo_tab",
+    "name": "Modo remoto",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "gemelo/control/modo",
+    "payload": "remoto",
+    "payloadType": "str",
+    "x": 130,
+    "y": 260,
+    "wires": [
+      [
+        "mqtt_out_control",
+        "debug_control"
+      ]
+    ]
+  },
+  {
+    "id": "ui_slider_base",
+    "type": "ui_slider",
+    "z": "flow_gemelo_tab",
+    "name": "Control base",
+    "label": "Base",
+    "tooltip": "",
+    "group": "ui_group_control",
+    "order": 1,
+    "width": 6,
+    "height": 1,
+    "passthru": true,
+    "outs": "all",
+    "topic": "gemelo/control/base",
+    "topicType": "str",
+    "min": 0,
+    "max": 180,
+    "step": 1,
+    "x": 120,
+    "y": 360,
+    "wires": [
+      [
+        "mqtt_out_control",
+        "debug_control"
+      ]
+    ]
+  },
+  {
+    "id": "ui_slider_hombro",
+    "type": "ui_slider",
+    "z": "flow_gemelo_tab",
+    "name": "Control hombro",
+    "label": "Hombro",
+    "tooltip": "",
+    "group": "ui_group_control",
+    "order": 2,
+    "width": 6,
+    "height": 1,
+    "passthru": true,
+    "outs": "all",
+    "topic": "gemelo/control/hombro",
+    "topicType": "str",
+    "min": 0,
+    "max": 180,
+    "step": 1,
+    "x": 130,
+    "y": 420,
+    "wires": [
+      [
+        "mqtt_out_control",
+        "debug_control"
+      ]
+    ]
+  },
+  {
+    "id": "ui_slider_codo",
+    "type": "ui_slider",
+    "z": "flow_gemelo_tab",
+    "name": "Control codo",
+    "label": "Codo",
+    "tooltip": "",
+    "group": "ui_group_control",
+    "order": 3,
+    "width": 6,
+    "height": 1,
+    "passthru": true,
+    "outs": "all",
+    "topic": "gemelo/control/codo",
+    "topicType": "str",
+    "min": 0,
+    "max": 180,
+    "step": 1,
+    "x": 120,
+    "y": 480,
+    "wires": [
+      [
+        "mqtt_out_control",
+        "debug_control"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt_out_control",
+    "type": "mqtt out",
+    "z": "flow_gemelo_tab",
+    "name": "Publicar control",
+    "topic": "",
+    "qos": "",
+    "retain": "",
+    "broker": "broker_hivemq",
+    "x": 390,
+    "y": 400,
+    "wires": []
+  },
+  {
+    "id": "debug_status",
+    "type": "debug",
+    "z": "flow_gemelo_tab",
+    "name": "debug status",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "x": 390,
+    "y": 20,
+    "wires": []
+  },
+  {
+    "id": "debug_modo",
+    "type": "debug",
+    "z": "flow_gemelo_tab",
+    "name": "debug modo",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "x": 380,
+    "y": 30,
+    "wires": []
+  },
+  {
+    "id": "debug_base",
+    "type": "debug",
+    "z": "flow_gemelo_tab",
+    "name": "debug base",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 380,
+    "y": 90,
+    "wires": []
+  },
+  {
+    "id": "debug_hombro",
+    "type": "debug",
+    "z": "flow_gemelo_tab",
+    "name": "debug hombro",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 390,
+    "y": 150,
+    "wires": []
+  },
+  {
+    "id": "debug_codo",
+    "type": "debug",
+    "z": "flow_gemelo_tab",
+    "name": "debug codo",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 380,
+    "y": 210,
+    "wires": []
+  },
+  {
+    "id": "debug_control",
+    "type": "debug",
+    "z": "flow_gemelo_tab",
+    "name": "debug control",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "x": 390,
+    "y": 500,
+    "wires": []
+  }
+]
